@@ -1,0 +1,105 @@
+# ============================================================
+#  Needy CratesCore - main configuration
+#  Crates themselves live in crates.yml (editable in-game via /crates editor)
+# ============================================================
+
+storage:
+  # YAML (default, zero setup) | SQLITE | MYSQL
+  # Changing the type requires a server restart. Data is not migrated automatically.
+  type: YAML
+  sqlite-file: data.db
+  mysql:
+    host: localhost
+    port: 3306
+    database: needycrates
+    username: root
+    password: ""
+    use-ssl: false
+    table: ncc_kv   # letters, digits, underscore only
+
+keys:
+  # Master switch for virtual keys (each crate also has its own "virtual-keys" option)
+  virtual-enabled: true
+
+opening:
+  # Refuse to open when the player has no free inventory slot (only for crates with item rewards)
+  deny-when-inventory-full: true
+  # Allow right-click opening from the /crates browser GUI
+  allow-gui-open: false
+
+animations:
+  enabled: true
+  roulette-steps: 32
+  shuffle-frames: 22
+  close-delay-ticks: 30
+
+announcements:
+  enabled: true
+
+security:
+  # First word of a reward command (without '/') that is never executed.
+  blocked-commands: [op, deop, stop, restart, reload, rl, save-off, ban-ip, pardon-ip]
+
+sounds:   # vanilla sound keys, empty = silent
+  tick: "ui.button.click"
+  win: "entity.player.levelup"
+  fail: "entity.villager.no"
+
+gui:
+  titles:
+    browser: "<dark_gray>Crates"
+    preview: "<dark_gray>Preview: %crate%"
+    manage: "<dark_gray>Crate Management"
+    editor: "<dark_gray>Editing: %crate%"
+    detail: "<dark_gray>Reward: %reward%"
+    animation: "<dark_gray>Opening %crate%"
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+  nav:
+    previous: { material: ARROW, name: "<yellow>Previous page" }
+    next: { material: ARROW, name: "<yellow>Next page" }
+    back: { material: SPECTRAL_ARROW, name: "<yellow>Back" }
+    close: { material: BARRIER, name: "<red>Close" }
+
+messages:
+  prefix: "<dark_gray>[<gold>Crates<dark_gray>] <gray>"
+  no-permission: "<red>You don't have permission to do that."
+  player-only: "<red>This command can only be used by a player."
+  unknown-crate: "<red>Unknown crate: <white>%crate%"
+  unknown-player: "<red>Player not found: <white>%player%"
+  usage: "<red>Usage: <white>%usage%"
+  invalid-number: "<red>Invalid number."
+  already-opening: "<red>You are already opening a crate."
+  no-key: "<red>You need a <white>%crate%<red> key to open this crate."
+  no-rewards: "<red>This crate has no rewards available to you."
+  inventory-full: "<red>Free up some inventory space before opening this crate."
+  virtual-disabled: "<red>Virtual keys are disabled for that crate."
+  multi-open: "<gray>Opening <white>%amount%<gray> crates at once..."
+  reward-received: "<gray>You received <white>%reward%<gray> from <white>%crate%<gray>."
+  duplicate-reward: "<yellow>Duplicate reward <white>%reward%<yellow> - you were compensated instead."
+  announce: "<gold>%player% <gray>opened <white>%crate%<gray> and won <white>%reward%<gray>!"
+  key-given: "<green>Gave <white>%amount%x %crate%<green> key(s) (%type%) to <white>%player%<green>."
+  key-received: "<gray>You received <white>%amount%x<gray> %crate%<gray> key(s)."
+  crate-given: "<green>Granted <white>%amount%<green> %crate%<green> reward(s) to <white>%player%<green>."
+  crate-created: "<green>Created crate <white>%crate%<green>. Use <white>/crates editor %crate%<green> to add rewards."
+  crate-deleted: "<green>Deleted crate <white>%crate%<green>."
+  delete-confirm: "<yellow>This permanently deletes crate <white>%crate%<yellow>. Run <white>/crates delete %crate% confirm<yellow>."
+  invalid-id: "<red>Crate IDs may only contain a-z, 0-9, '_' and '-'."
+  id-exists: "<red>A crate with that ID already exists."
+  location-set: "<green>Location added to crate <white>%crate%<green>."
+  location-removed: "<green>Crate location removed."
+  location-taken: "<red>That block already belongs to crate <white>%crate%<red>."
+  look-at-block: "<red>Look at a block within 6 blocks."
+  not-a-crate: "<red>That block is not a crate."
+  reloaded: "<green>Configuration and crates reloaded."
+  stats-header: "<gold>Crate stats for <white>%player%"
+  stats-line: "<gray>- <white>%crate%<gray>: opened <yellow>%opens%<gray>, keys <yellow>%keys%"
+  cursor-empty: "<red>Click this button while holding an item on your cursor."
+  command-blocked: "<red>That command is blocked by security.blocked-commands."
+  prompt-cancel: "<gray>Type <white>cancel<gray> to abort."
+  prompt-cancelled: "<gray>Cancelled."
+  prompt-command: "<yellow>Type the reward command in chat (no leading slash, use %player%)."
+  prompt-name: "<yellow>Type the new display name (MiniMessage) or <white>none<yellow> to reset."
+  prompt-permission: "<yellow>Type the permission required to win this reward, or <white>none<yellow>."
+  prompt-exclude: "<yellow>Type a permission that EXCLUDES this reward (e.g. one-time perms), or <white>none<yellow>."
+  prompt-money: "<yellow>Type the Vault money amount (0 to disable)."

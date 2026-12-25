@@ -1,0 +1,28 @@
+name: NeedyCratesCore
+version: '${version}'
+main: dev.needy.cratescore.NeedyCratesCore
+api-version: '1.21'
+description: Standalone crate plugin - no SMP core, economy or permission plugin required.
+authors: [Needy]
+softdepend: [Vault]
+commands:
+  crates:
+    description: Needy CratesCore main command
+    aliases: [crate, ncc]
+    usage: /crates [help]
+permissions:
+  needycrates.use:
+    description: Open the crate browser GUI and view stats
+    default: true
+  needycrates.open:
+    description: Open crates
+    default: true
+  needycrates.preview:
+    description: Preview crate rewards
+    default: true
+  needycrates.stats.others:
+    description: View other players' crate stats
+    default: op
+  needycrates.admin:
+    description: Manage crates, keys, locations and rewards
+    default: op

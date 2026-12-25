@@ -1,0 +1,67 @@
+# Sample crates. Everything here can be changed in-game with /crates editor.
+# NOTE: comments are lost whenever the plugin re-saves this file after an in-game edit.
+crates:
+  common:
+    display-name: "<gray><bold>Common Crate"
+    icon: CHEST
+    animation: ROULETTE        # NONE | ROULETTE | SHUFFLE | SPIRAL
+    multi-open: 5              # shift-right-click opens up to this many at once (1 = disabled)
+    virtual-keys: true
+    duplicate-handling: ALLOW  # ALLOW | REROLL | COMPENSATE
+    permission: ""             # optional permission needed to open
+    key:
+      material: TRIPWIRE_HOOK
+      name: "<gray>Common Key"
+      lore:
+        - "<dark_gray>Right-click a Common Crate"
+      glow: true
+    rewards:
+      iron:
+        weight: 40
+        item: { material: IRON_INGOT, amount: 8 }
+      diamonds:
+        weight: 10
+        item: { material: DIAMOND, amount: 2 }
+      xp:
+        weight: 30
+        name: "<green>250 XP Points"
+        icon: EXPERIENCE_BOTTLE
+        commands:
+          - "experience add %player% 250 points"
+      lucky:
+        weight: 2
+        name: "<light_purple><bold>Lucky Bonus"
+        icon: NETHER_STAR
+        announce: true
+        commands:
+          - "[message] <light_purple>Lucky you!"
+          - "experience add %player% 1000 points"
+  legendary:
+    display-name: "<gold><bold>Legendary Crate"
+    icon: ENDER_CHEST
+    animation: SHUFFLE
+    multi-open: 1
+    virtual-keys: true
+    duplicate-handling: REROLL
+    key:
+      material: TRIPWIRE_HOOK
+      name: "<gold>Legendary Key"
+      glow: true
+    rewards:
+      blade:
+        weight: 5
+        announce: true
+        unique: true
+        item:
+          material: NETHERITE_SWORD
+          name: "<gold>Crate Blade"
+          enchants: { sharpness: 5, unbreaking: 3 }
+          glow: true
+        duplicate-commands:
+          - "experience add %player% 2000 points"
+      emeralds:
+        weight: 60
+        item: { material: EMERALD, amount: 16 }
+      totems:
+        weight: 25
+        item: { material: TOTEM_OF_UNDYING, amount: 1 }

@@ -1,0 +1,25 @@
+NeedyCrateCore
+Copyright (c) 2026 ifyouneedme_
+All rights reserved.
+
+This software, including its source code, configuration files and
+documentation (the "Software"), is the property of ifyouneedme_.
+
+Without prior written permission from ifyouneedme_, you may not copy,
+modify, publish, distribute, sublicense or sell the Software or any
+derivative of it.
+
+Permission requests are to be addressed to ifyouneedme_.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+ifyouneedme_ BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+
+Third-party files
+-----------------
+The Gradle wrapper files (gradlew, gradlew.bat, gradle/wrapper/*) are part of
+the Gradle project and remain licensed under the Apache License 2.0
+(https://www.apache.org/licenses/LICENSE-2.0). They are not covered by the
+notice above.
